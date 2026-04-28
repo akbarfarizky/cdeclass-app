@@ -1,0 +1,361 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Kelas RPS Co4</title>
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+  <svg class="icon-sprite" aria-hidden="true">
+    <symbol id="icon-dashboard" viewBox="0 0 24 24">
+      <path d="M4 4h7v7H4zM13 4h7v7h-7zM4 13h7v7H4zM13 13h7v7h-7z"></path>
+    </symbol>
+    <symbol id="icon-jadwal" viewBox="0 0 24 24">
+      <path d="M7 3v4M17 3v4M4 8h16M5 5h14v15H5z"></path>
+    </symbol>
+    <symbol id="icon-laporan" viewBox="0 0 24 24">
+      <path d="M6 3h9l3 3v15H6zM14 3v4h4M8 12h8M8 16h6"></path>
+    </symbol>
+    <symbol id="icon-tugas" viewBox="0 0 24 24">
+      <path d="M6 4h12v16H6zM9 8h6M9 12h6M9 16h3"></path>
+    </symbol>
+    <symbol id="icon-materi" viewBox="0 0 24 24">
+      <path d="M5 4h11a3 3 0 0 1 3 3v13H8a3 3 0 0 1-3-3zM8 4v16"></path>
+    </symbol>
+    <symbol id="icon-kas" viewBox="0 0 24 24">
+      <path d="M4 7h16v10H4zM7 7V5h10v2M12 10v4M10 12h4"></path>
+    </symbol>
+    <symbol id="icon-broadcast" viewBox="0 0 24 24">
+      <path d="M4 10v4h4l8 4V6l-8 4zM18 9a4 4 0 0 1 0 6"></path>
+    </symbol>
+    <symbol id="icon-account" viewBox="0 0 24 24">
+      <path d="M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM4 21a8 8 0 0 1 16 0"></path>
+    </symbol>
+    <symbol id="icon-logout" viewBox="0 0 24 24">
+      <path d="M10 5H5v14h5M14 8l4 4-4 4M9 12h9"></path>
+    </symbol>
+  </svg>
+  <main class="shell">
+    <section id="loginView" class="login-panel">
+      <button id="themeToggleLogin" class="theme-toggle ghost login-theme-toggle" type="button" aria-label="Ganti tema">Light Mode</button>
+      <div class="brand">
+        <span class="brand-mark"></span>
+        <div>
+          <h1>Kelas RPS Co4</h1>
+          <p>Manajemen kelas, Jadwal, Tugas, Kas dan Materi.</p>
+        </div>
+      </div>
+      <form id="loginForm" class="panel form-grid">
+        <label>
+          Username
+          <input name="username" autocomplete="username" placeholder="Absen" required>
+        </label>
+        <label>
+          Password
+          <input name="password" type="password" autocomplete="current-password" placeholder="kelas123" required>
+        </label>
+        <button type="submit">Masuk</button>
+        <p class="muted">Rekaya Pertahan Siber Cohort 4.</p>
+      </form>
+    </section>
+
+    <section id="appView" class="app hidden">
+      <aside id="appSidebar" class="sidebar">
+        <div class="brand compact">
+          <button id="sidebarLogoToggle" class="brand-mark sidebar-logo-toggle" type="button" aria-label="Tampilkan panel" title="Tampilkan panel"></button>
+          <div>
+            <h1>Kelas RPS Co4</h1>
+            <p id="userBadge"></p>
+          </div>
+        </div>
+        <button id="sidebarToggle" class="ghost sidebar-drop-toggle" type="button" aria-label="Naikkan panel" title="Naikkan panel">
+          <span class="chevron"></span>
+        </button>
+        <div class="sidebar-body">
+          <nav>
+            <button data-view="dashboard" class="active" title="Dashboard"><span class="nav-icon"><svg><use href="#icon-dashboard"></use></svg></span><span class="nav-label">Dashboard</span></button>
+            <button data-view="jadwal" title="Jadwal"><span class="nav-icon"><svg><use href="#icon-jadwal"></use></svg></span><span class="nav-label">Jadwal</span></button>
+            <button data-view="laporan" title="Laporan"><span class="nav-icon"><svg><use href="#icon-laporan"></use></svg></span><span class="nav-label">Laporan</span></button>
+            <button data-view="tugas" title="Tugas"><span class="nav-icon"><svg><use href="#icon-tugas"></use></svg></span><span class="nav-label">Tugas</span></button>
+            <button data-view="materi" title="Materi"><span class="nav-icon"><svg><use href="#icon-materi"></use></svg></span><span class="nav-label">Materi</span></button>
+            <button data-view="kas" title="Kas"><span class="nav-icon"><svg><use href="#icon-kas"></use></svg></span><span class="nav-label">Kas</span></button>
+            <button data-view="broadcast" title="Broadcast"><span class="nav-icon"><svg><use href="#icon-broadcast"></use></svg></span><span class="nav-label">Broadcast</span></button>
+            <button data-view="account" title="Account"><span class="nav-icon"><svg><use href="#icon-account"></use></svg></span><span class="nav-label">Account</span></button>
+          </nav>
+          <button id="logoutBtn" class="ghost" title="Keluar"><span class="nav-icon"><svg><use href="#icon-logout"></use></svg></span><span class="nav-label">Keluar</span></button>
+        </div>
+      </aside>
+
+      <section class="content">
+        <div class="content-toolbar">
+          <button id="themeToggleApp" class="ghost theme-toggle" type="button">Light Mode</button>
+        </div>
+        <div id="alert" class="alert hidden"></div>
+
+        <section id="dashboard" class="view">
+          <header class="page-head">
+            <h2>Dashboard</h2>
+            <div class="page-head-actions">
+              <button data-refresh>Refresh</button>
+            </div>
+          </header>
+          <section class="announcement-bar panel" aria-label="Pengumuman kelas">
+            <span class="announcement-label">Broadcast</span>
+            <div class="announcement-marquee">
+              <div id="dashAnnouncementTrack" class="announcement-track">
+                <span class="announcement-segment">Belum ada pengumuman kelas.</span>
+              </div>
+            </div>
+          </section>
+          <article id="dashReschedulePanel" class="panel hidden">
+            <div class="reschedule-head">
+              <div>
+                <span class="pill warn">Reschedule</span>
+                <h3>Perubahan Jadwal Terbaru</h3>
+              </div>
+              <span id="dashRescheduleCounter" class="agenda-count"></span>
+            </div>
+            <div id="dashRescheduleCarousel" class="reschedule-carousel"></div>
+          </article>
+          <div class="stats">
+            <article class="stat"><span>Total Keseluruhan Kas</span><strong id="dashSaldo">Rp0</strong></article>
+            <article class="stat">
+              <span>Sudah Bayar Bulan Ini</span>
+              <strong id="dashLunas">0</strong>
+              <p id="dashLunasNames" class="typing-text muted"></p>
+            </article>
+            <article class="stat">
+              <span>Belum Bayar Bulan Ini</span>
+              <strong id="dashBelum">0</strong>
+              <p id="dashBelumNames" class="typing-text muted"></p>
+            </article>
+          </div>
+          <div class="grid two">
+            <article class="panel">
+              <h3>Jadwal Hari Ini</h3>
+              <div id="dashJadwalHariIni" class="list"></div>
+            </article>
+            <article class="panel">
+              <h3>Jadwal Besok</h3>
+              <div id="dashJadwalBesok" class="list"></div>
+            </article>
+          </div>
+          <article class="panel">
+            <h3>Deadline Tugas</h3>
+            <div id="dashTugas" class="list"></div>
+          </article>
+        </section>
+
+        <section id="jadwal" class="view hidden">
+          <header class="page-head">
+            <h2>Jadwal</h2>
+            <div class="filters">
+              <select id="jadwalQuickFilter">
+                <option value="semua">Semua Jadwal</option>
+                <option value="hari-ini">Hari Ini</option>
+                <option value="besok">Besok</option>
+              </select>
+              <select id="jadwalDayFilter">
+                <option value="">Semua Hari</option>
+              </select>
+            </div>
+          </header>
+          <form id="jadwalImportForm" class="panel form-grid admin-jadwal hidden">
+            <label>
+              Upload PDF Jadwal
+              <input name="file" type="file" accept="application/pdf" required>
+            </label>
+            <div class="stack-end">
+              <button type="submit">Preview PDF</button>
+            </div>
+            <p class="muted">Sistem akan mencoba mengisi hari, tanggal, waktu, mata kuliah, sks, dosen, dan tempat. Setelah itu masih bisa diedit sebelum disimpan.</p>
+          </form>
+          <section id="jadwalImportPreview" class="panel hidden">
+            <div class="section-head">
+              <div>
+                <h3>Draft Import Jadwal</h3>
+                <p id="jadwalImportMeta" class="muted"></p>
+              </div>
+              <div class="actions">
+                <button type="button" id="saveImportedJadwal">Simpan Semua</button>
+                <button type="button" class="ghost" id="clearImportedJadwal">Kosongkan Draft</button>
+              </div>
+            </div>
+            <div id="jadwalImportRows" class="list cards"></div>
+            <div id="jadwalImportUnmatched" class="list"></div>
+          </section>
+          <form id="jadwalForm" class="panel form-grid admin-jadwal hidden">
+            <input type="hidden" name="id">
+            <label>Mata Kuliah<input name="mata_kuliah" required></label>
+            <label>Tanggal<input name="tanggal" placeholder="dd-mm-yyyy" inputmode="numeric" required></label>
+            <label>Jam Mulai<input class="time24-input" name="jam_start" inputmode="numeric" maxlength="5" pattern="(?:[01]\d|2[0-3]):[0-5]\d" placeholder="08:00" title="Format 24 jam, contoh 08:00" required></label>
+            <label>Jam Selesai<input class="time24-input" name="jam_end" inputmode="numeric" maxlength="5" pattern="(?:[01]\d|2[0-3]):[0-5]\d" placeholder="10:30" title="Format 24 jam, contoh 10:30" required></label>
+            <label>SKS<input name="sks" placeholder="3"></label>
+            <label>Dosen<input name="dosen" placeholder="Nama dosen"></label>
+            <label>Tempat<input name="tempat" placeholder="Opsional jika belum ada"></label>
+            <p id="jadwalHariInfo" class="muted">Hari otomatis mengikuti tanggal.</p>
+            <p class="muted">Jika jadwal yang sudah ada diedit oleh ketua atau seksi pendidikan, sistem otomatis menandainya sebagai reschedule dan menampilkannya di dashboard.</p>
+            <button type="submit">Simpan Jadwal</button>
+            <button type="button" class="ghost" id="resetJadwal">Batal Edit</button>
+          </form>
+          <div id="jadwalList" class="schedule-agenda"></div>
+        </section>
+
+        <section id="laporan" class="view hidden">
+          <header class="page-head">
+            <h2>Generate Laporan</h2>
+            <div class="page-head-actions">
+              <button data-refresh>Refresh</button>
+            </div>
+          </header>
+          <form id="laporanForm" class="panel form-grid">
+            <label>
+              Mata Kuliah dari Jadwal
+              <select name="jadwal_id" id="laporanJadwalSelect" required></select>
+            </label>
+            <label>
+              Jumlah Kehadiran
+              <select name="kehadiran_jumlah" id="laporanKehadiranJumlah" required></select>
+            </label>
+            <label>
+              Mode Kehadiran
+              <select name="kehadiran_mode" required>
+                <option value="Offline">Offline</option>
+                <option value="Online">Online</option>
+              </select>
+            </label>
+            <label>
+              Tujuan Bapak
+              <input name="tujuan_bapak" value="@">
+            </label>
+            <label>
+              Tujuan Ibu
+              <input name="tujuan_ibu" value="@">
+            </label>
+            <label>
+              Tujuan Mbak
+              <input name="tujuan_mbak" value="@">
+            </label>
+            <label>
+              Keterangan
+              <textarea name="keterangan" rows="4" placeholder="Tulis ringkasan kegiatan belajar, materi, atau catatan kelas." required></textarea>
+            </label>
+            <button type="submit">Generate Teks</button>
+            <button type="button" class="ghost" id="copyLaporanText">Salin Teks</button>
+          </form>
+          <article class="panel">
+            <div class="section-head">
+              <div>
+                <h3>Format Laporan</h3>
+                <p class="muted">Data mata kuliah, dosen, hari, dan tanggal otomatis mengikuti jadwal yang dipilih.</p>
+              </div>
+            </div>
+            <textarea id="laporanOutput" class="report-output" rows="14" readonly></textarea>
+          </article>
+        </section>
+
+        <section id="tugas" class="view hidden">
+          <header class="page-head">
+            <h2>Tugas</h2>
+            <select id="tugasFilter">
+              <option value="">Semua</option>
+              <option value="belum">Belum selesai</option>
+              <option value="selesai">Selesai</option>
+            </select>
+          </header>
+          <form id="tugasForm" class="panel form-grid admin-tugas hidden">
+            <input type="hidden" name="id">
+            <label>Judul<input name="judul" required></label>
+            <label>Deadline<input name="deadline" placeholder="dd-mm-yyyy" inputmode="numeric" maxlength="10" required></label>
+            <label>Link Google Drive<input name="link_drive" type="url"></label>
+            <button type="submit">Simpan Tugas</button>
+            <button type="button" class="ghost" id="resetTugas">Batal Edit</button>
+          </form>
+          <div id="tugasList" class="list cards"></div>
+        </section>
+
+        <section id="materi" class="view hidden">
+          <header class="page-head">
+            <h2>Materi</h2>
+          </header>
+          <form id="materiForm" class="panel form-grid admin-materi hidden">
+            <input type="hidden" name="id">
+            <label>Semester<input name="semester" placeholder="Semester 2" required></label>
+            <label>Materi<input name="materi" required></label>
+            <label>Link GDrive<input name="link_gdrive" type="url" required></label>
+            <button type="submit">Simpan Materi</button>
+            <button type="button" class="ghost" id="resetMateri">Batal Edit</button>
+          </form>
+          <div id="materiList" class="list cards"></div>
+        </section>
+
+        <section id="kas" class="view hidden">
+          <header class="page-head">
+            <h2>Kas</h2>
+            <div class="filters">
+              <select id="kasMonth"></select>
+              <select id="kasYear"></select>
+              <button type="button" id="exportKasExcel" class="admin-kas hidden">Export Excel</button>
+            </div>
+          </header>
+          <p class="muted kas-note">Iuran kas per orang Rp 50.000 per bulan.</p>
+          <div class="stats">
+            <article class="stat"><span>Saldo</span><strong id="kasSaldo">Rp0</strong></article>
+            <article class="stat"><span>Pemasukan</span><strong id="kasMasuk">Rp0</strong></article>
+            <article class="stat"><span>Pengeluaran</span><strong id="kasKeluar">Rp0</strong></article>
+            <article class="stat"><span>Total Keseluruhan Kas</span><strong id="kasTotalKeseluruhan">Rp0</strong></article>
+          </div>
+          <form id="transaksiForm" class="panel form-grid admin-kas hidden">
+            <label>Jumlah<input name="jumlah" type="number" min="0" required></label>
+            <label>Deskripsi Pengeluaran<input name="deskripsi" required></label>
+            <button type="submit">Catat Pengeluaran</button>
+          </form>
+          <div class="grid two">
+            <article class="panel">
+              <h3>Status Bayar</h3>
+              <div id="kasUsers" class="list"></div>
+            </article>
+            <article class="panel">
+              <h3>Pengeluaran</h3>
+              <div id="kasTransaksi" class="list"></div>
+            </article>
+          </div>
+        </section>
+
+        <section id="broadcast" class="view hidden">
+          <header class="page-head">
+            <h2>Broadcast</h2>
+          </header>
+          <form id="broadcastForm" class="panel form-grid admin-broadcast hidden">
+            <p class="muted">Pengumuman akan tampil sebagai running text di bagian atas dashboard.</p>
+            <label>Pesan<textarea name="message" rows="7" required></textarea></label>
+            <button type="submit">Simpan Pengumuman</button>
+          </form>
+          <div id="broadcastResult" class="list"></div>
+        </section>
+
+        <section id="account" class="view hidden">
+          <header class="page-head">
+            <h2>Account</h2>
+            <div class="page-head-actions">
+              <button data-refresh>Refresh</button>
+            </div>
+          </header>
+          <article class="panel">
+            <div class="section-head">
+              <div>
+                <h3>Privilege Account</h3>
+                <p class="muted">Hanya ketua yang bisa mengubah privilege akun. Pilihan yang tersedia: anggota, pendidikan, dan bendahara.</p>
+              </div>
+            </div>
+            <div id="accountSummary" class="account-summary"></div>
+          </article>
+          <div id="accountList" class="list cards"></div>
+        </section>
+      </section>
+    </section>
+  </main>
+  <script src="/app.js"></script>
+</body>
+</html>

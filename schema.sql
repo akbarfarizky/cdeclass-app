@@ -1,0 +1,85 @@
+PRAGMA foreign_keys = ON;
+
+CREATE TABLE IF NOT EXISTS users (
+  id INTEGER PRIMARY KEY,
+  nama TEXT NOT NULL,
+  username TEXT NOT NULL UNIQUE,
+  password TEXT NOT NULL,
+  phone TEXT NOT NULL,
+  role TEXT NOT NULL CHECK (role IN ('ketua', 'anggota', 'bendahara', 'pendidikan')),
+  privilege TEXT NOT NULL DEFAULT 'member' CHECK (privilege IN ('admin', 'pengurus', 'member'))
+);
+
+CREATE TABLE IF NOT EXISTS tugas (
+  id INTEGER PRIMARY KEY AUTOINCREMENT,
+  judul TEXT NOT NULL,
+  deadline TEXT NOT NULL,
+  link_drive TEXT,
+  notif_h3 INTEGER NOT NULL DEFAULT 0,
+  notif_h1 INTEGER NOT NULL DEFAULT 0,
+  created_at TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP,
+  updated_at TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP
+);
+
+CREATE TABLE IF NOT EXISTS task_submissions (
+  id INTEGER PRIMARY KEY AUTOINCREMENT,
+  tugas_id INTEGER NOT NULL,
+  user_id INTEGER NOT NULL,
+  status INTEGER NOT NULL DEFAULT 0,
+  updated_at TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP,
+  UNIQUE (tugas_id, user_id),
+  FOREIGN KEY (tugas_id) REFERENCES tugas(id) ON DELETE CASCADE,
+  FOREIGN KEY (user_id) REFERENCES users(id) ON DELETE CASCADE
+);
+
+CREATE TABLE IF NOT EXISTS jadwal (
+  id INTEGER PRIMARY KEY AUTOINCREMENT,
+  hari TEXT,
+  mata_kuliah TEXT NOT NULL,
+  tanggal TEXT NOT NULL,
+  jam TEXT NOT NULL,
+  sks TEXT,
+  dosen TEXT,
+  ruangan TEXT NOT NULL,
+  is_rescheduled INTEGER NOT NULL DEFAULT 0,
+  rescheduled_at TEXT,
+  previous_tanggal TEXT,
+  previous_jam TEXT,
+  previous_ruangan TEXT,
+  created_at TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP,
+  updated_at TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP
+);
+
+CREATE TABLE IF NOT EXISTS kas (
+  id INTEGER PRIMARY KEY AUTOINCREMENT,
+  user_id INTEGER NOT NULL,
+  bulan TEXT NOT NULL,
+  status TEXT NOT NULL DEFAULT 'belum' CHECK (status IN ('sudah', 'belum')),
+  updated_at TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP,
+  UNIQUE (user_id, bulan),
+  FOREIGN KEY (user_id) REFERENCES users(id) ON DELETE CASCADE
+);
+
+CREATE TABLE IF NOT EXISTS transaksi (
+  id INTEGER PRIMARY KEY AUTOINCREMENT,
+  tipe TEXT NOT NULL CHECK (tipe IN ('masuk', 'keluar')),
+  jumlah INTEGER NOT NULL CHECK (jumlah >= 0),
+  deskripsi TEXT NOT NULL,
+  created_at TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP
+);
+
+CREATE TABLE IF NOT EXISTS materi (
+  id INTEGER PRIMARY KEY AUTOINCREMENT,
+  semester TEXT NOT NULL,
+  materi TEXT NOT NULL,
+  link_gdrive TEXT NOT NULL,
+  created_at TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP,
+  updated_at TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP
+);
+
+CREATE TABLE IF NOT EXISTS announcements (
+  id INTEGER PRIMARY KEY AUTOINCREMENT,
+  message TEXT NOT NULL,
+  created_at TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP,
+  updated_at TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP
+);
